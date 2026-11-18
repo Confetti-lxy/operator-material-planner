@@ -1,34 +1,18 @@
 #!/usr/bin/env python3
-"""Validate site data and detect operators newly published by the game-data mirror."""
+"""Validate local site assets and catalogue membership against PRTS."""
 
 from __future__ import annotations
 
 import argparse
 import json
-import time
-import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+
+from update_prts_data import prts_catalogues
 
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
-BASE = "https://raw.githubusercontent.com/fexli/ArknightsResource/master/gamedata/excel"
-PROFESSIONS = {"PIONEER", "WARRIOR", "TANK", "SNIPER", "CASTER", "MEDIC", "SUPPORT", "SPECIAL"}
-
-
-def fetch(name: str, retries: int = 4) -> dict:
-    error: Exception | None = None
-    for attempt in range(retries):
-        try:
-            request = urllib.request.Request(f"{BASE}/{name}", headers={"User-Agent": "operator-material-planner-audit/1.0"})
-            with urllib.request.urlopen(request, timeout=120) as response:
-                return json.load(response)
-        except Exception as exc:
-            error = exc
-            if attempt + 1 < retries:
-                time.sleep(2 ** attempt)
-    raise RuntimeError(f"failed to fetch {name} after {retries} attempts: {error}")
 
 
 def main() -> int:
@@ -40,24 +24,11 @@ def main() -> int:
     metadata_rows = json.loads((DIST / "data/operator_metadata.json").read_text(encoding="utf-8"))["operators"]
     recipes = json.loads((DIST / "data/material_recipes.json").read_text(encoding="utf-8"))["materials"]
     metadata = {row["name"]: row for row in metadata_rows}
-    known_ids = {row["id"] for row in metadata_rows}
-
-    characters = fetch("character_table.json")
-    patches = fetch("char_patch_table.json").get("patchChars", {})
-    upstream = {**characters, **patches}
-    playable = {
-        operator_id: row for operator_id, row in upstream.items()
-        if operator_id.startswith("char_")
-        and row
-        and row.get("profession") in PROFESSIONS
-        and not row.get("isNotObtainable", False)
-    }
-    known_names = set(metadata)
-    new_operators = sorted(
-        ({"id": operator_id, "name": row.get("name")} for operator_id, row in playable.items()
-         if operator_id not in known_ids and row.get("name") not in known_names),
-        key=lambda row: (row["name"] or "", row["id"]),
-    )
+    upstream_operators, upstream_materials = prts_catalogues()
+    new_operators = sorted(set(upstream_operators) - set(requirements))
+    removed_operators = sorted(set(requirements) - set(upstream_operators))
+    new_materials = sorted(set(upstream_materials) - set(recipes))
+    removed_materials = sorted(set(recipes) - set(upstream_materials))
 
     missing_metadata = sorted(set(requirements) - set(metadata))
     orphan_metadata = sorted(set(metadata) - set(requirements))
@@ -83,8 +54,13 @@ def main() -> int:
         "checked_at": datetime.now(timezone.utc).isoformat(),
         "operator_count": len(requirements),
         "metadata_count": len(metadata_rows),
-        "upstream_playable_count": len(playable),
+        "catalogue_source": "https://prts.wiki/api.php",
+        "upstream_operator_count": len(upstream_operators),
+        "upstream_material_count": len(upstream_materials),
         "new_operators": new_operators,
+        "removed_operators": removed_operators,
+        "new_materials": new_materials,
+        "removed_materials": removed_materials,
         "missing_metadata": missing_metadata,
         "orphan_metadata": orphan_metadata,
         "missing_avatars": missing_avatars,
@@ -92,7 +68,8 @@ def main() -> int:
         "missing_material_images": missing_material_images,
     }
     report["valid"] = not any(report[key] for key in (
-        "new_operators", "missing_metadata", "orphan_metadata", "missing_avatars", "missing_recipes", "missing_material_images"
+        "new_operators", "removed_operators", "new_materials", "removed_materials",
+        "missing_metadata", "orphan_metadata", "missing_avatars", "missing_recipes", "missing_material_images"
     ))
     args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))

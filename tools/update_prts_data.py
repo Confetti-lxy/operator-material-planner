@@ -65,7 +65,22 @@ def cargo_query(table: str, fields: str, where: str = "", limit: int = 2000) -> 
     payload = request_json(API, params)
     if "error" in payload:
         raise RuntimeError(f"PRTS Cargo error: {payload['error']}")
-    return [row["title"] for row in payload.get("cargoquery", [])]
+    if not isinstance(payload.get("cargoquery"), list):
+        raise RuntimeError("PRTS returned no Cargo result list")
+    return [row["title"] for row in payload["cargoquery"]]
+
+
+def prts_catalogues() -> tuple[dict[str, int], dict[str, int]]:
+    """PRTS decides which operators and ordinary materials belong on the site."""
+    material_rows = cargo_query("item", "name,rarity,category1,itemId,sortId", "category1='材料'")
+    materials = {row["name"]: int(row["rarity"]) for row in material_rows
+                 if row.get("itemId") and row["name"] not in EXCLUDED_MATERIALS and int(row["rarity"]) in COLORS}
+    operator_rows = cargo_query("chara", "cn=name,rarity,charIndex")
+    operators = {row["name"]: int(row["rarity"]) + 1 for row in operator_rows
+                 if row.get("name") and int(row.get("charIndex", "-1")) > 0}
+    if not operators: raise RuntimeError("PRTS returned no operators")
+    if not materials: raise RuntimeError("PRTS returned no ordinary materials")
+    return operators, materials
 
 
 def page_source(title: str) -> tuple[int, str]:
@@ -254,7 +269,7 @@ def build_metadata(requirements: dict, old_metadata: dict) -> tuple[dict, list[d
             continue
         entry = {
             "id": operator_id, "name": name, "appellation": row.get("appellation"),
-            "rarity": int(row.get("rarity", requirement["rarity"] - 1)) + 1,
+            "rarity": requirement["rarity"],
             "profession_id": row.get("profession"), "profession": PROFESSIONS.get(row.get("profession"), row.get("profession")),
             "branch_id": branch_id, "branch": branch_table.get(branch_id, {}).get("subProfessionName"),
             "position": row.get("position"), "tags": row.get("tagList") or [],
@@ -271,7 +286,8 @@ def build_metadata(requirements: dict, old_metadata: dict) -> tuple[dict, list[d
     output.sort(key=lambda row: (row["sort_index"] if row["sort_index"] is not None else 999999, row["name"]))
     metadata_meta = dict(old_metadata.get("_meta", {}))
     metadata_meta["operator_count"] = len(output)
-    if new_rows: metadata_meta["generated_at"] = datetime.now(timezone.utc).isoformat()
+    if output != old_metadata.get("operators", []):
+        metadata_meta["generated_at"] = datetime.now(timezone.utc).isoformat()
     return {"_meta": metadata_meta,
             "operators": output, "by_name": {row["name"]: row["id"] for row in output}}, new_rows
 
@@ -302,11 +318,11 @@ def download_new_avatars(rows: list[dict], dry_run: bool) -> list[str]:
     return added
 
 
-def validate(requirements: dict, recipes: dict, metadata: dict, old_count: int) -> None:
+def validate(requirements: dict, recipes: dict, metadata: dict) -> None:
     names = set(requirements)
     materials = set(recipes)
-    if len(materials) < 60: raise ValueError(f"material count unexpectedly fell to {len(materials)}")
-    if len(names) < old_count: raise ValueError(f"operator count unexpectedly fell from {old_count} to {len(names)}")
+    if not names: raise ValueError("operator data is empty")
+    if not materials: raise ValueError("material data is empty")
     if names != {row["name"] for row in metadata["operators"]}: raise ValueError("requirements/metadata operator sets differ")
     for name, operator in requirements.items():
         for stages in [operator.get("elite_materials", {}), *operator.get("mastery_materials", {}).values(), *operator.get("modules", {}).values()]:
@@ -331,14 +347,11 @@ def main() -> int:
     old_metadata = json.loads((DATA / "operator_metadata.json").read_text(encoding="utf-8"))
     state = json.loads(STATE_PATH.read_text(encoding="utf-8")) if STATE_PATH.exists() else {"operators": {}, "materials": {}}
 
-    material_rows = cargo_query("item", "name,rarity,category1,itemId,sortId", "category1='材料'")
-    material_info = {row["name"]: int(row["rarity"]) for row in material_rows
-                     if row.get("itemId") and row["name"] not in EXCLUDED_MATERIALS and int(row["rarity"]) in COLORS}
+    operator_info, material_info = prts_catalogues()
     allowed = set(material_info)
-    operator_rows = cargo_query("chara", "cn=name,rarity,charIndex")
-    operator_info = {row["name"]: int(row["rarity"]) + 1 for row in operator_rows
-                     if row.get("name") and int(row.get("charIndex", "-1")) > 0}
-    if not operator_info: raise RuntimeError("PRTS returned no operators")
+    # Cached costs were parsed against the previous material catalogue. Reparse
+    # when membership changes, even if an operator's own page is unchanged.
+    reparse_all = args.full or allowed != set(old_recipes_doc["materials"])
 
     operator_pages = {name: PAGE_OVERRIDES.get(name, name) for name in operator_info}
     operator_revs = page_revisions(list(operator_pages.values()))
@@ -346,16 +359,16 @@ def main() -> int:
     requirements, recipes = {}, {}
     changed_operators, changed_materials = [], []
     operator_fetch = [page for name, page in operator_pages.items()
-        if args.full or str(state.get("operators", {}).get(name)) != str(operator_revs.get(page))
+        if reparse_all or str(state.get("operators", {}).get(name)) != str(operator_revs.get(page))
         or name not in old_requirements_doc["operators"]]
     material_fetch = [name for name in material_info
-        if args.full or str(state.get("materials", {}).get(name)) != str(material_revs.get(name))
+        if reparse_all or str(state.get("materials", {}).get(name)) != str(material_revs.get(name))
         or name not in old_recipes_doc["materials"]]
     operator_sources = page_sources(operator_fetch)
     material_sources = page_sources(material_fetch)
     for name, rarity in operator_info.items():
         page = operator_pages[name]; revision = operator_revs.get(page)
-        can_reuse = (not args.full and str(state.get("operators", {}).get(name)) == str(revision)
+        can_reuse = (not reparse_all and str(state.get("operators", {}).get(name)) == str(revision)
                      and name in old_requirements_doc["operators"])
         if can_reuse: requirements[name] = old_requirements_doc["operators"][name]
         else:
@@ -365,7 +378,7 @@ def main() -> int:
             operator_revs[page] = actual_revision; changed_operators.append(name)
     for name, rarity in material_info.items():
         revision = material_revs.get(name)
-        can_reuse = (not args.full and str(state.get("materials", {}).get(name)) == str(revision)
+        can_reuse = (not reparse_all and str(state.get("materials", {}).get(name)) == str(revision)
                      and name in old_recipes_doc["materials"])
         if can_reuse: recipes[name] = old_recipes_doc["materials"][name]
         else:
@@ -375,7 +388,7 @@ def main() -> int:
             material_revs[name] = actual_revision; changed_materials.append(name)
 
     metadata, new_rows = build_metadata(requirements, old_metadata)
-    validate(requirements, recipes, metadata, len(old_requirements_doc["operators"]))
+    validate(requirements, recipes, metadata)
     requirements_doc = {"_meta": {"source": "https://prts.wiki/w/干员一览", "exported_at": datetime.now(timezone.utc).date().isoformat(),
         "operator_count": len(requirements), "allowed_material_count": len(allowed),
         "description": "仅保留普通材料的直接需求；不包含龙门币、芯片、技巧概要及模组专用道具。"},
@@ -402,6 +415,10 @@ def main() -> int:
     report = {"checked_at": datetime.now(timezone.utc).isoformat(), "dry_run": args.dry_run,
         "operator_count": len(requirements), "material_count": len(recipes),
         "changed_operators": changed_operators, "changed_materials": changed_materials,
+        "added_operators": sorted(set(requirements) - set(old_requirements_doc["operators"])),
+        "removed_operators": sorted(set(old_requirements_doc["operators"]) - set(requirements)),
+        "added_materials": sorted(set(recipes) - set(old_recipes_doc["materials"])),
+        "removed_materials": sorted(set(old_recipes_doc["materials"]) - set(recipes)),
         "requirement_differences": requirement_differences, "recipe_differences": recipe_differences,
         "new_operator_avatars": avatars, "valid": True}
     if not args.dry_run:
