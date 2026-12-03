@@ -1,8 +1,8 @@
 {
   "_meta": {
     "source": "https://prts.wiki/w/干员一览",
-    "exported_at": "2026-11-18",
-    "operator_count": 440,
+    "exported_at": "2026-12-03",
+    "operator_count": 443,
     "allowed_material_count": 60,
     "description": "仅保留普通材料的直接需求；不包含龙门币、芯片、技巧概要及模组专用道具。"
   },
@@ -15350,6 +15350,27 @@
           "stage_3": [
             {
               "name": "烧结核凝晶",
+              "quantity": 4
+            }
+          ]
+        },
+        "ALC-Y": {
+          "name": "“边界感”",
+          "stage_1": [
+            {
+              "name": "烧结核凝晶",
+              "quantity": 2
+            }
+          ],
+          "stage_2": [
+            {
+              "name": "晶体电子单元",
+              "quantity": 3
+            }
+          ],
+          "stage_3": [
+            {
+              "name": "重相位对映体",
               "quantity": 4
             }
           ]
@@ -40404,6 +40425,27 @@
               "quantity": 4
             }
           ]
+        },
+        "DEA-X": {
+          "name": "胜算",
+          "stage_1": [
+            {
+              "name": "聚合剂",
+              "quantity": 2
+            }
+          ],
+          "stage_2": [
+            {
+              "name": "烧结核凝晶",
+              "quantity": 3
+            }
+          ],
+          "stage_3": [
+            {
+              "name": "晶体电子单元",
+              "quantity": 4
+            }
+          ]
         }
       }
     },
@@ -52652,6 +52694,358 @@
             {
               "name": "异铁块",
               "quantity": 5
+            }
+          ]
+        }
+      }
+    },
+    "初旬": {
+      "rarity": 5,
+      "elite_materials": {
+        "0_to_1": [
+          {
+            "name": "装置",
+            "quantity": 3
+          },
+          {
+            "name": "酮凝集",
+            "quantity": 2
+          }
+        ],
+        "1_to_2": [
+          {
+            "name": "炽合金块",
+            "quantity": 8
+          },
+          {
+            "name": "半自然溶剂",
+            "quantity": 10
+          }
+        ]
+      },
+      "mastery_materials": {
+        "无接触救助": {
+          "Ⅰ": [
+            {
+              "name": "聚合凝胶",
+              "quantity": 3
+            },
+            {
+              "name": "聚酸酯组",
+              "quantity": 5
+            }
+          ],
+          "Ⅱ": [
+            {
+              "name": "精炼溶剂",
+              "quantity": 3
+            },
+            {
+              "name": "手性屈光体",
+              "quantity": 6
+            }
+          ],
+          "Ⅲ": [
+            {
+              "name": "重相位对映体",
+              "quantity": 4
+            },
+            {
+              "name": "转质盐聚块",
+              "quantity": 1
+            }
+          ]
+        },
+        "标志重捕法": {
+          "Ⅰ": [
+            {
+              "name": "聚能动力单元",
+              "quantity": 3
+            },
+            {
+              "name": "转质盐组",
+              "quantity": 2
+            }
+          ],
+          "Ⅱ": [
+            {
+              "name": "切削原液",
+              "quantity": 3
+            },
+            {
+              "name": "提纯源岩",
+              "quantity": 7
+            }
+          ],
+          "Ⅲ": [
+            {
+              "name": "聚合剂",
+              "quantity": 4
+            },
+            {
+              "name": "异铁块",
+              "quantity": 4
+            }
+          ]
+        }
+      },
+      "modules": {
+        "INC-X": {
+          "name": "“全新开放”",
+          "stage_1": [
+            {
+              "name": "固化纤维板",
+              "quantity": 3
+            }
+          ],
+          "stage_2": [
+            {
+              "name": "聚合凝胶",
+              "quantity": 4
+            }
+          ],
+          "stage_3": [
+            {
+              "name": "手性屈光体",
+              "quantity": 5
+            }
+          ]
+        }
+      }
+    },
+    "罗兰": {
+      "rarity": 5,
+      "elite_materials": {
+        "0_to_1": [
+          {
+            "name": "酮凝集",
+            "quantity": 4
+          },
+          {
+            "name": "异铁",
+            "quantity": 3
+          }
+        ],
+        "1_to_2": [
+          {
+            "name": "提纯源岩",
+            "quantity": 10
+          },
+          {
+            "name": "转质盐组",
+            "quantity": 8
+          }
+        ]
+      },
+      "mastery_materials": {
+        "循心之所向": {
+          "Ⅰ": [
+            {
+              "name": "精炼溶剂",
+              "quantity": 3
+            },
+            {
+              "name": "固源岩组",
+              "quantity": 5
+            }
+          ],
+          "Ⅱ": [
+            {
+              "name": "酮阵列",
+              "quantity": 3
+            },
+            {
+              "name": "液化醚吸聚体",
+              "quantity": 5
+            }
+          ],
+          "Ⅲ": [
+            {
+              "name": "烧结核凝晶",
+              "quantity": 4
+            },
+            {
+              "name": "提纯源岩",
+              "quantity": 2
+            }
+          ]
+        },
+        "行无涯之路": {
+          "Ⅰ": [
+            {
+              "name": "切削原液",
+              "quantity": 3
+            },
+            {
+              "name": "炽合金",
+              "quantity": 4
+            }
+          ],
+          "Ⅱ": [
+            {
+              "name": "环烃预制体",
+              "quantity": 3
+            },
+            {
+              "name": "固化纤维板",
+              "quantity": 5
+            }
+          ],
+          "Ⅲ": [
+            {
+              "name": "晶体电子单元",
+              "quantity": 4
+            },
+            {
+              "name": "晶体电路",
+              "quantity": 1
+            }
+          ]
+        }
+      },
+      "modules": {}
+    },
+    "莫菲丝": {
+      "rarity": 6,
+      "elite_materials": {
+        "0_to_1": [
+          {
+            "name": "糖",
+            "quantity": 9
+          },
+          {
+            "name": "装置",
+            "quantity": 3
+          }
+        ],
+        "1_to_2": [
+          {
+            "name": "聚合剂",
+            "quantity": 4
+          },
+          {
+            "name": "转质盐聚块",
+            "quantity": 6
+          }
+        ]
+      },
+      "mastery_materials": {
+        "群星高高挂": {
+          "Ⅰ": [
+            {
+              "name": "晶体电路",
+              "quantity": 4
+            },
+            {
+              "name": "固源岩组",
+              "quantity": 4
+            }
+          ],
+          "Ⅱ": [
+            {
+              "name": "酮阵列",
+              "quantity": 4
+            },
+            {
+              "name": "液化醚吸聚体",
+              "quantity": 8
+            }
+          ],
+          "Ⅲ": [
+            {
+              "name": "烧结核凝晶",
+              "quantity": 6
+            },
+            {
+              "name": "酮阵列",
+              "quantity": 2
+            }
+          ]
+        },
+        "闹钟静悄悄": {
+          "Ⅰ": [
+            {
+              "name": "转质盐聚块",
+              "quantity": 4
+            },
+            {
+              "name": "炽合金",
+              "quantity": 8
+            }
+          ],
+          "Ⅱ": [
+            {
+              "name": "环烃预制体",
+              "quantity": 4
+            },
+            {
+              "name": "固化纤维板",
+              "quantity": 8
+            }
+          ],
+          "Ⅲ": [
+            {
+              "name": "晶体电子单元",
+              "quantity": 6
+            },
+            {
+              "name": "环烃预制体",
+              "quantity": 1
+            }
+          ]
+        },
+        "美梦无尽时": {
+          "Ⅰ": [
+            {
+              "name": "异铁块",
+              "quantity": 4
+            },
+            {
+              "name": "聚酸酯组",
+              "quantity": 4
+            }
+          ],
+          "Ⅱ": [
+            {
+              "name": "精炼溶剂",
+              "quantity": 4
+            },
+            {
+              "name": "手性屈光体",
+              "quantity": 9
+            }
+          ],
+          "Ⅲ": [
+            {
+              "name": "重相位对映体",
+              "quantity": 6
+            },
+            {
+              "name": "精炼溶剂",
+              "quantity": 1
+            }
+          ]
+        }
+      },
+      "modules": {
+        "SOC-X": {
+          "name": "低语时光",
+          "stage_1": [
+            {
+              "name": "晶体电子单元",
+              "quantity": 2
+            }
+          ],
+          "stage_2": [
+            {
+              "name": "重相位对映体",
+              "quantity": 3
+            }
+          ],
+          "stage_3": [
+            {
+              "name": "聚合剂",
+              "quantity": 4
             }
           ]
         }

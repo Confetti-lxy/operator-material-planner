@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "generated_at": "2026-11-18T03:47:08.602895+00:00",
-    "operator_count": 440,
+    "generated_at": "2026-12-03T07:45:38.694241+00:00",
+    "operator_count": 443,
     "sources": {
       "characters": "https://raw.githubusercontent.com/fexli/ArknightsResource/master/gamedata/excel/character_table.json",
       "patches": "https://raw.githubusercontent.com/fexli/ArknightsResource/master/gamedata/excel/char_patch_table.json",
@@ -2049,6 +2049,37 @@
       "has_modules": true,
       "avatar": "operator_images/char_1031_slent2.png",
       "avatar_source": "https://raw.githubusercontent.com/fexli/ArknightsResource/master/avatar/ASSISTANT/char_1031_slent2.png"
+    },
+    {
+      "id": "char_4241_renatu",
+      "name": "初旬",
+      "appellation": "Renature",
+      "rarity": 5,
+      "profession_id": "MEDIC",
+      "profession": "医疗",
+      "branch_id": "incantationmedic",
+      "branch": "咒愈师",
+      "position": "RANGED",
+      "tags": [
+        "治疗",
+        "输出"
+      ],
+      "nation_id": "victoria",
+      "group_id": null,
+      "team_id": null,
+      "primary_faction": "维多利亚",
+      "faction_ids": [
+        "victoria"
+      ],
+      "factions": [
+        "维多利亚"
+      ],
+      "is_alter": false,
+      "is_obtainable": true,
+      "sort_index": 175,
+      "has_modules": true,
+      "avatar": "operator_images/char_4241_renatu.png",
+      "avatar_source": "https://raw.githubusercontent.com/fexli/ArknightsResource/master/avatar/ASSISTANT/char_4241_renatu.png"
     },
     {
       "id": "char_362_saga",
@@ -7413,6 +7444,37 @@
       "avatar_source": "https://raw.githubusercontent.com/fexli/ArknightsResource/master/avatar/ASSISTANT/char_391_rosmon.png"
     },
     {
+      "id": "char_4240_roland",
+      "name": "罗兰",
+      "appellation": "Roland",
+      "rarity": 5,
+      "profession_id": "SNIPER",
+      "profession": "狙击",
+      "branch_id": "mechanizedrifleman",
+      "branch": "阵地射手",
+      "position": "RANGED",
+      "tags": [
+        "输出",
+        "召唤"
+      ],
+      "nation_id": "victoria",
+      "group_id": null,
+      "team_id": null,
+      "primary_faction": "维多利亚",
+      "faction_ids": [
+        "victoria"
+      ],
+      "factions": [
+        "维多利亚"
+      ],
+      "is_alter": false,
+      "is_obtainable": true,
+      "sort_index": 690,
+      "has_modules": false,
+      "avatar": "operator_images/char_4240_roland.png",
+      "avatar_source": "https://raw.githubusercontent.com/fexli/ArknightsResource/master/avatar/ASSISTANT/char_4240_roland.png"
+    },
+    {
       "id": "char_122_beagle",
       "name": "米格鲁",
       "appellation": "Beagle",
@@ -8078,6 +8140,37 @@
       "has_modules": true,
       "avatar": "operator_images/char_4146_nymph.png",
       "avatar_source": "https://raw.githubusercontent.com/fexli/ArknightsResource/master/avatar/ASSISTANT/char_4146_nymph.png"
+    },
+    {
+      "id": "char_4152_morphs",
+      "name": "莫菲丝",
+      "appellation": "Morpheus",
+      "rarity": 6,
+      "profession_id": "CASTER",
+      "profession": "术师",
+      "branch_id": "soulcaster",
+      "branch": "塑灵术师",
+      "position": "RANGED",
+      "tags": [
+        "召唤",
+        "群攻"
+      ],
+      "nation_id": "victoria",
+      "group_id": null,
+      "team_id": null,
+      "primary_faction": "维多利亚",
+      "faction_ids": [
+        "victoria"
+      ],
+      "factions": [
+        "维多利亚"
+      ],
+      "is_alter": false,
+      "is_obtainable": true,
+      "sort_index": 747,
+      "has_modules": true,
+      "avatar": "operator_images/char_4152_morphs.png",
+      "avatar_source": "https://raw.githubusercontent.com/fexli/ArknightsResource/master/avatar/ASSISTANT/char_4152_morphs.png"
     },
     {
       "id": "char_311_mudrok",
@@ -14084,6 +14177,7 @@
     "刺玫": "char_494_vendla",
     "CONFESS-47": "char_4188_confes",
     "淬羽赫默": "char_1031_slent2",
+    "初旬": "char_4241_renatu",
     "嵯峨": "char_362_saga",
     "达格达": "char_157_dagda",
     "戴菲恩": "char_4110_delphn",
@@ -14252,6 +14346,7 @@
     "玫拉": "char_4006_melnte",
     "玫兰莎": "char_208_melan",
     "迷迭香": "char_391_rosmon",
+    "罗兰": "char_4240_roland",
     "米格鲁": "char_122_beagle",
     "蜜蜡": "char_344_beewax",
     "蜜莓": "char_449_glider",
@@ -14273,6 +14368,7 @@
     "能天使": "char_103_angel",
     "年": "char_2014_nian",
     "妮芙": "char_4146_nymph",
+    "莫菲丝": "char_4152_morphs",
     "泥岩": "char_311_mudrok",
     "怒潮凛冬": "char_1051_headb2",
     "诺威尔": "char_4173_nowell",
